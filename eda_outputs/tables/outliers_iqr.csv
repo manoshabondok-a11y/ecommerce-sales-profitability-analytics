@@ -1,0 +1,9 @@
+metric,outliers_iqr,outliers_pct
+quantity,0,0.0
+unit_price,32739,8.23
+discount_percentage,20623,5.19
+gross_sales_usd,32650,8.21
+discount_amount_usd,45601,11.47
+net_sales_usd,32409,8.15
+profit_usd,31670,7.97
+profit_margin_pct,11830,2.98

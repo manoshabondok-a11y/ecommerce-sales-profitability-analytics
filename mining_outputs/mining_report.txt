@@ -1,0 +1,150 @@
+======================================================================
+A. CLASSIFICATION - predicting loss-making items
+======================================================================
+Rows: 397,569 | loss-making rate: 1.36%
+Leakage control: profit, net_sales, gross_sales and margin are NOT used as inputs.
+Note: with a 1-2% positive class, accuracy is misleading -> judged by PR-AUC, recall, F1.
+Train: 318,055 | Test: 79,514 (stratified 80/20)
+
+Training Logistic Regression ...
+
+Training Decision Tree (depth 4) ...
+
+Training Random Forest ...
+
+Model comparison (test set):
+                  model  threshold  accuracy  precision  recall     f1  roc_auc  pr_auc                                       setting
+    Logistic Regression      0.500    0.9711     0.3203  0.9972 0.4849   0.9945  0.6964                                 threshold 0.5
+    Logistic Regression      0.967    0.9884     0.5559  0.7565 0.6409   0.9945  0.6964 best-F1 threshold (tuned on test, indicative)
+Decision Tree (depth 4)      0.500    0.9892     0.6662  0.4105 0.5080   0.9888  0.5736                                 threshold 0.5
+Decision Tree (depth 4)      0.314    0.9851     0.4715  0.7399 0.5759   0.9888  0.5736 best-F1 threshold (tuned on test, indicative)
+          Random Forest      0.500    0.9553     0.2331  0.9945 0.3776   0.9906  0.5608                                 threshold 0.5
+          Random Forest      0.857    0.9847     0.4593  0.6919 0.5521   0.9906  0.5608 best-F1 threshold (tuned on test, indicative)
+
+Best model by PR-AUC: Logistic Regression
+
+Random Forest feature importance (aggregated):
+discount_percentage    0.4866
+month                  0.1966
+quantity               0.1142
+customer_segment       0.0703
+product_category       0.0470
+order_status           0.0270
+unit_price             0.0256
+product_subcategory    0.0206
+region                 0.0037
+payment_method         0.0033
+shipping_method        0.0027
+sales_channel          0.0026
+
+Decision Tree rules (discount_percentage is a fraction: 0.35 = 35%):
+|--- discount_percentage <= 0.51
+|   |--- discount_percentage <= 0.44
+|   |   |--- discount_percentage <= 0.38
+|   |   |   |--- discount_percentage <= 0.35
+|   |   |   |   |--- class: 0
+|   |   |   |--- discount_percentage >  0.35
+|   |   |   |   |--- class: 0
+|   |   |--- discount_percentage >  0.38
+|   |   |   |--- product_category_Electronics <= 0.50
+|   |   |   |   |--- class: 0
+|   |   |   |--- product_category_Electronics >  0.50
+|   |   |   |   |--- class: 0
+|   |--- discount_percentage >  0.44
+|   |   |--- unit_price <= 382.87
+|   |   |   |--- product_category_Automotive <= 0.50
+|   |   |   |   |--- class: 0
+|   |   |   |--- product_category_Automotive >  0.50
+|   |   |   |   |--- class: 0
+|   |   |--- unit_price >  382.87
+|   |   |   |--- product_category_Electronics <= 0.50
+|   |   |   |   |--- class: 0
+|   |   |   |--- product_category_Electronics >  0.50
+|   |   |   |   |--- class: 1
+|--- discount_percentage >  0.51
+|   |--- unit_price <= 339.12
+|   |   |--- unit_price <= 100.43
+|   |   |   |--- discount_percentage <= 0.58
+|   |   |   |   |--- class: 0
+|   |   |   |--- discount_percentage >  0.58
+|   |   |   |   |--- class: 0
+|   |   |--- unit_price >  100.43
+|   |   |   |--- discount_percentage <= 0.58
+|   |   |   |   |--- class: 0
+|   |   |   |--- discount_percentage >  0.58
+|   |   |   |   |--- class: 1
+|   |--- unit_price >  339.12
+|   |   |--- product_category_Electronics <= 0.50
+|   |   |   |--- discount_percentage <= 0.55
+|   |   |   |   |--- class: 0
+|   |   |   |--- discount_percentage >  0.55
+|   |   |   |   |--- class: 1
+|   |   |--- product_category_Electronics >  0.50
+|   |   |   |--- class: 1
+
+
+======================================================================
+B. DISCOUNT POLICY - max discount keeping margin >= 30%
+======================================================================
+      product_category  recommended_max_discount_pct  items_above_cap_pct  margin_pct_above_cap  profit_usd_above_cap  loss_items_above_cap
+           Electronics                            20                24.60                 17.25             1727366.0                  1023
+            Automotive                            30                11.92                 14.39              293434.0                   886
+               Jewelry                            30                12.20                 16.77              555327.0                   601
+       Home Appliances                            30                12.59                 17.40              576053.0                   599
+     Sports & Outdoors                            35                 9.01                 18.91              260493.0                   535
+     Health & Wellness                            40                 6.42                 15.94               87409.0                   350
+               Fashion                            40                 6.32                 20.92               93054.0                   222
+           Baby & Kids                            40                 6.49                 20.54              123307.0                   256
+        Home & Kitchen                            40                 6.53                 17.33              113531.0                   255
+       Office Supplies                            45                 4.06                 19.10               59836.0                   162
+Beauty & Personal Care                            45                 4.18                 23.21               39167.0                   128
+         Books & Media                            45                 3.98                 23.73               23285.0                    69
+          Toys & Games                            45                 4.21                 19.73               39760.0                   111
+          Pet Supplies                            45                 4.25                 19.10               44495.0                   161
+               Grocery                            50                 1.84                 19.71                8893.0                    60
+
+======================================================================
+C. CLUSTERING - customers
+======================================================================
+K selection (higher silhouette / lower Davies-Bouldin is better):
+ k     inertia  silhouette  davies_bouldin
+ 2 134067.0488      0.2075          1.6838
+ 3 117462.6820      0.1643          1.7671
+ 4 101920.0434      0.1832          1.4886
+ 5  89626.7560      0.1907          1.4068
+ 6  82689.9646      0.1739          1.4314
+ 7  77126.1971      0.1682          1.4090
+ 8  73444.9810      0.1618          1.4537
+Chosen k = 5
+
+Cluster profiles:
+         n_entities  pct_entities  avg_discount_pct  high_discount_share  discounted_items_share  margin_pct  n_orders  avg_order_value  recency_days  net_sales_share_pct  profit_share_pct  cluster_margin_pct                                 label
+cluster                                                                                                                                                                                                                                               
+0              6699         26.89             12.90                 0.35                    0.96       46.42      4.29          1357.48        484.44                21.14             22.57               46.05        C0: Low-Discount / High-Margin
+1              4370         17.54              8.46                 0.23                    0.61       48.55      5.00          1398.93        346.49                16.65             18.67               48.35        C1: Low-Discount / High-Margin
+2              7755         31.13             14.86                 0.42                    0.88       43.10      7.46          1412.40        109.63                44.32             44.35               43.16                          C2: Balanced
+3              1063          4.27             14.67                 0.41                    0.87       47.27      5.43            19.60        309.19                 0.06              0.06               46.56                          C3: Balanced
+4              5024         20.17             22.37                 0.65                    0.96       34.63      4.76          1379.73        328.60                17.83             14.35               34.71  C4: Discount-Driven / Margin Erosion
+(Labels are rule-based suggestions - rename them after reading the profiles.)
+
+======================================================================
+C. CLUSTERING - products
+======================================================================
+K selection (higher silhouette / lower Davies-Bouldin is better):
+ k   inertia  silhouette  davies_bouldin
+ 2 4970.6490      0.2739          1.4117
+ 3 4093.5166      0.2215          1.4965
+ 4 3648.1969      0.2064          1.4841
+ 5 3326.2389      0.1853          1.4672
+ 6 3030.6081      0.1919          1.3596
+ 7 2829.7970      0.1899          1.3612
+ 8 2660.3023      0.1854          1.3568
+Chosen k = 3
+
+Cluster profiles:
+         n_entities  pct_entities  avg_unit_price  avg_discount_pct  loss_items_share  margin_pct  total_net_sales  n_items  net_sales_share_pct  profit_share_pct  cluster_margin_pct         label
+cluster                                                                                                                                                                                             
+0               453         38.55           61.42             14.68              0.01       49.64         41273.90   338.94                10.17             11.85               50.28  C0: Balanced
+1               242         20.60          476.82             14.79              0.04       33.25        303880.68   340.44                39.99             30.73               33.14  C1: Balanced
+2               480         40.85          302.66             14.69              0.01       50.74        190923.67   336.76                49.84             57.41               49.68  C2: Balanced
+(Labels are rule-based suggestions - rename them after reading the profiles.)

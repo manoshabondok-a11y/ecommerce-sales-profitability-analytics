@@ -1,0 +1,43 @@
+|--- discount_percentage <= 0.51
+|   |--- discount_percentage <= 0.44
+|   |   |--- discount_percentage <= 0.38
+|   |   |   |--- discount_percentage <= 0.35
+|   |   |   |   |--- class: 0
+|   |   |   |--- discount_percentage >  0.35
+|   |   |   |   |--- class: 0
+|   |   |--- discount_percentage >  0.38
+|   |   |   |--- product_category_Electronics <= 0.50
+|   |   |   |   |--- class: 0
+|   |   |   |--- product_category_Electronics >  0.50
+|   |   |   |   |--- class: 0
+|   |--- discount_percentage >  0.44
+|   |   |--- unit_price <= 382.87
+|   |   |   |--- product_category_Automotive <= 0.50
+|   |   |   |   |--- class: 0
+|   |   |   |--- product_category_Automotive >  0.50
+|   |   |   |   |--- class: 0
+|   |   |--- unit_price >  382.87
+|   |   |   |--- product_category_Electronics <= 0.50
+|   |   |   |   |--- class: 0
+|   |   |   |--- product_category_Electronics >  0.50
+|   |   |   |   |--- class: 1
+|--- discount_percentage >  0.51
+|   |--- unit_price <= 339.12
+|   |   |--- unit_price <= 100.43
+|   |   |   |--- discount_percentage <= 0.58
+|   |   |   |   |--- class: 0
+|   |   |   |--- discount_percentage >  0.58
+|   |   |   |   |--- class: 0
+|   |   |--- unit_price >  100.43
+|   |   |   |--- discount_percentage <= 0.58
+|   |   |   |   |--- class: 0
+|   |   |   |--- discount_percentage >  0.58
+|   |   |   |   |--- class: 1
+|   |--- unit_price >  339.12
+|   |   |--- product_category_Electronics <= 0.50
+|   |   |   |--- discount_percentage <= 0.55
+|   |   |   |   |--- class: 0
+|   |   |   |--- discount_percentage >  0.55
+|   |   |   |   |--- class: 1
+|   |   |--- product_category_Electronics >  0.50
+|   |   |   |--- class: 1

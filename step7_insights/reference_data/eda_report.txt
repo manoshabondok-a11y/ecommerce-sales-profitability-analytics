@@ -1,0 +1,222 @@
+======================================================================
+1. DATA OVERVIEW & QUALITY
+======================================================================
+Rows: 397,569 | Columns: 57 | Orders: 138,116 | Customers: 24,911 | Products: 1,175
+Date range: 2021-01-01 -> 2025-12-31
+
+Columns with missing values:
+None
+
+Fully duplicated rows: 0
+
+Descriptive statistics:
+                        count     mean      std       min      25%      50%      75%        max
+quantity             397569.0    2.119    1.196     1.000    1.000    2.000    3.000      5.000
+unit_price           397569.0  245.189  251.035     6.310   74.360  164.970  310.790   1482.950
+discount_percentage  397569.0    0.147    0.130     0.000    0.048    0.124    0.199      0.600
+gross_sales_usd      397569.0  494.967  685.595     0.080  102.300  256.350  603.720   9416.730
+discount_amount_usd  397569.0   85.397  189.872     0.000    4.120   22.890   79.510   4520.030
+net_sales_usd        397569.0  462.510  630.716     0.090  103.930  247.330  563.310  11300.080
+profit_usd           397569.0  199.479  276.539 -1314.220   44.090  110.220  246.660   5137.280
+profit_margin_pct    397569.0   46.048   14.870   -65.074   38.665   48.033   56.286     78.559
+
+Outliers (IQR rule) - kept in data, reported only:
+             metric  outliers_iqr  outliers_pct
+           quantity             0          0.00
+         unit_price         32739          8.23
+discount_percentage         20623          5.19
+    gross_sales_usd         32650          8.21
+discount_amount_usd         45601         11.47
+      net_sales_usd         32409          8.15
+         profit_usd         31670          7.97
+  profit_margin_pct         11830          2.98
+
+Order status:
+order_status
+Completed    327028
+Returned      27209
+Cancelled     24109
+Pending       19223
+
+--- Overall KPIs (USD) ---
+Gross Sales: 196,783,683 | Net Sales: 183,879,564 | Discounts: 33,951,062 | Profit: 79,306,495
+Weighted profit margin: 43.13% | Weighted discount rate: 17.25% | Loss-making items: 1.36%
+
+======================================================================
+2. DISTRIBUTIONS
+======================================================================
+Items share by discount tier (%):
+discount_tier
+0-5%      25.48
+5-15%     33.01
+15-25%    24.90
+25%+      16.60
+
+======================================================================
+3. TRENDS
+======================================================================
+Monthly correlation (avg discount % vs margin %): -0.997
+
+Yearly summary:
+ year  items  gross_sales   net_sales  discount_amount      profit  avg_discount_pct  loss_items_share  margin_pct
+ 2021  79604  39719595.11 37123654.97       6854926.11 16004042.84             14.77              1.30       43.11
+ 2022  79162  39405824.19 36758728.75       6858613.08 15836283.20             14.79              1.42       43.08
+ 2023  79558  39370459.41 36744047.34       6821098.81 15800429.23             14.68              1.43       43.00
+ 2024  79833  39343396.02 36813266.45       6739532.49 15926671.76             14.60              1.32       43.26
+ 2025  79412  38944408.31 36439866.73       6676891.03 15739067.51             14.69              1.35       43.19
+
+======================================================================
+4. DISCOUNT IMPACT ON PROFIT & MARGIN
+======================================================================
+discount_tier  items  gross_sales   net_sales  discount_amount      profit  avg_discount_pct  loss_items_share  margin_pct  sales_share_pct  profit_share_pct
+         0-5% 101307  44876759.44 50016198.56        572402.89 26048511.67              1.26              0.00       52.08            27.20             32.85
+        5-15% 131250  57642809.04 58641919.97       5767856.62 27853064.81             10.03              0.00       47.50            31.89             35.12
+       15-25%  98996  43496712.32 39792180.77       8333875.91 16580926.66             19.15              0.00       41.67            21.64             20.91
+         25%+  66016  50767402.24 35429264.94      19276926.10  8823991.40             37.97              8.21       24.91            19.27             11.13
+
+Fine discount bins (5% steps):
+discount_bin  items  gross_sales   net_sales  discount_amount      profit  avg_discount_pct  loss_items_share  margin_pct
+        0-5% 101307  44876759.44 50016198.56        572402.89 26048511.67              1.26              0.00       52.08
+       5-10%  65209  28918504.27 30211588.14       2177632.06 14758470.17              7.53              0.00       48.85
+      10-15%  66041  28724304.77 28430331.83       3590224.56 13094594.64             12.50              0.00       46.06
+      15-20%  66287  29085607.82 27162640.85       5094566.34 11626318.34             17.50              0.00       42.80
+      20-25%  32709  14411104.50 12629539.92       3239309.57  4954608.32             22.49              0.00       39.23
+      25-30%  17110  13099571.67 10709854.46       3556637.18  3854534.76             27.16              0.00       35.99
+      30-35%  13415  10234396.57  7776774.66       3315752.05  2414807.60             32.42              0.02       31.05
+      35-40%   9815   7598872.75  5351873.80       2847279.85  1351308.15             37.48              1.75       25.25
+      40-45%   9605   7488289.22  4846190.98       3183102.22   921512.41             42.51              6.49       19.02
+      45-50%   8636   6722195.39  3995279.54       3188495.18   464773.51             47.47             15.10       11.63
+      50-55%   2506   1913219.17  1022165.27       1004301.13    27182.98             52.50             30.37        2.66
+      55-60%   4929   3710857.47  1727126.23       2181358.49  -210128.01             58.76             51.84      -12.17
+
+First discount bin with negative margin per category (bins with >=30 items):
+      product_category first_negative_margin_bin
+           Electronics                    45-50%
+               Jewelry                    50-55%
+       Home Appliances                    55-60%
+            Automotive                    50-55%
+     Sports & Outdoors                    55-60%
+        Home & Kitchen                    55-60%
+           Baby & Kids                      none
+     Health & Wellness                    55-60%
+       Office Supplies                      none
+               Fashion                      none
+          Pet Supplies                      none
+          Toys & Games                      none
+Beauty & Personal Care                      none
+               Grocery                      none
+         Books & Media                      none
+
+======================================================================
+5. BREAKDOWN BY DIMENSIONS
+======================================================================
+
+[product_category] top rows:
+ product_category  items  gross_sales   net_sales  discount_amount      profit  avg_discount_pct  loss_items_share  margin_pct
+      Electronics  26387  42395628.23 39264674.12       7203706.89 13528898.70             14.56              3.88       34.46
+          Jewelry  23254  26414417.37 24431164.24       4566069.92  9967038.54             14.65              2.58       40.80
+  Home Appliances  26406  25716698.06 23764482.58       4494158.19  9872922.44             14.76              2.27       41.54
+       Automotive  27480  16892025.11 15760356.07       2889488.57  6229552.74             14.58              3.22       39.53
+Sports & Outdoors  30594  16062058.88 15006948.24       2763468.18  6918335.51             14.72              1.75       46.10
+   Home & Kitchen  23471  11230119.53 10499797.46       1939955.56  4993566.04             14.73              1.09       47.56
+      Baby & Kids  25442   9861627.04  9222584.47       1731663.39  4594164.87             14.80              1.01       49.81
+Health & Wellness  29188   9391114.34  8839712.36       1633956.58  4095488.29             14.78              1.20       46.33
+
+[product_subcategory] top rows:
+product_subcategory  items  gross_sales  net_sales  discount_amount     profit  avg_discount_pct  loss_items_share  margin_pct
+        Smartphones   5145   7933115.12 7292800.70       1390608.79 2627029.72             14.87              3.79       36.02
+                TVs   4387   7180611.39 6651857.04       1218628.69 2241718.70             14.47              4.22       33.70
+      Smart Watches   4290   6680518.46 6213921.45       1111536.09 2090338.48             14.35              3.54       33.64
+              Rings   5125   5420324.58 5029421.94        925039.95 2053188.77             14.57              2.34       40.82
+            Tablets   3077   4736725.58 4410143.76        787525.79 1431491.72             14.37              4.74       32.46
+           Toasters   4480   4603783.44 4258284.16        797426.31 1978173.70             14.61              1.16       46.45
+          Bracelets   3709   4606318.43 4257272.13        790567.14 1516362.94             14.47              3.53       35.62
+           Blenders   3744   4465845.29 4134962.77        767447.40 1751818.09             14.58              2.11       42.37
+
+[customer_segment] top rows:
+customer_segment  items  gross_sales    net_sales  discount_amount      profit  avg_discount_pct  loss_items_share  margin_pct
+        Consumer 217957 106135196.27 101282343.03      16633777.73 44671608.46             13.45              0.62       44.11
+         Premium  99935  50889076.40  45784919.70      10179032.10 18919259.79             16.99              2.72       41.32
+             VIP  40155  20488193.52  18464369.21       4090381.40  7651241.56             16.98              2.68       41.44
+        Business  39522  19271216.85  18347932.30       3047870.29  8064384.73             13.52              0.70       43.95
+
+[region] top rows:
+ region  items  gross_sales   net_sales  discount_amount      profit  avg_discount_pct  loss_items_share  margin_pct
+  South 126488  59045521.04 54073943.68      10235613.09 22683348.56             14.77              1.51       41.95
+Central  85518  43325074.63 39728720.54       7422997.76 16683365.84             14.63              1.48       41.99
+   West  75582  39119971.27 37748734.21       6708428.83 17017145.68             14.62              1.04       45.08
+   East  62219  30574506.37 27775833.67       5322303.40 11485520.94             14.79              1.57       41.35
+  North  47762  24718609.73 24552332.14       4261718.44 11437113.52             14.69              1.01       46.58
+
+[sales_channel] top rows:
+sales_channel  items  gross_sales   net_sales  discount_amount      profit  avg_discount_pct  loss_items_share  margin_pct
+   Mobile App 159639  78436340.96 73271930.64      13535102.15 31611972.23             14.69              1.29       43.14
+      Website 138489  68985802.68 64503767.69      11877513.24 27867899.50             14.69              1.41       43.20
+  Marketplace  59442  29587447.18 27606225.17       5134865.40 11843746.07             14.77              1.44       42.90
+ Social Media  39999  19774092.22 18497640.74       3403580.73  7982876.74             14.75              1.40       43.16
+
+[payment_method] top rows:
+   payment_method  items  gross_sales   net_sales  discount_amount      profit  avg_discount_pct  loss_items_share  margin_pct
+      Credit Card 119753  59208984.50 55378986.00      10161998.97 23914373.64             14.64              1.33       43.18
+       Debit Card  79501  39170615.41 36568066.38       6776257.77 15740001.08             14.80              1.39       43.04
+           PayPal  59718  29643592.14 27692521.57       5129676.69 11918210.87             14.60              1.35       43.04
+   Digital Wallet  47011  23246687.22 21707335.99       4035493.37  9377286.12             14.82              1.34       43.20
+ Cash on Delivery  39798  20048763.46 18742469.19       3459980.67  8095386.45             14.77              1.36       43.19
+Buy Now Pay Later  31767  15599747.36 14571281.73       2691651.70  6281076.63             14.66              1.43       43.11
+    Bank Transfer  20021   9865292.95  9218903.38       1696002.35  3980159.75             14.68              1.45       43.17
+
+[shipping_method] top rows:
+shipping_method  items  gross_sales   net_sales  discount_amount      profit  avg_discount_pct  loss_items_share  margin_pct
+       Standard 178502  88259507.22 82351913.58      15160189.50 35660303.98             14.65              1.36       43.30
+        Express  98844  48900097.15 45818970.13       8454045.71 19692148.70             14.76              1.35       42.98
+        Economy  80024  39741546.85 36958096.58       6882257.40 15974993.15             14.74              1.35       43.22
+       Same Day  40199  19882531.82 18750583.95       3454568.91  7979048.71             14.74              1.41       42.55
+
+[warehouse] top rows:
+warehouse  items  gross_sales  net_sales  discount_amount     profit  avg_discount_pct  loss_items_share  margin_pct
+   WH-014  21364  10548704.49 9890653.64       1796599.82 4275749.67             14.50              1.38       43.23
+   WH-012  21229  10620310.03 9885423.22       1849124.62 4232159.44             14.83              1.38       42.81
+   WH-015  21069  10563263.12 9872132.52       1833873.13 4241452.34             14.73              1.30       42.96
+   WH-016  20993  10515438.97 9862635.57       1790415.91 4280466.23             14.69              1.36       43.40
+   WH-007  20949  10591598.27 9862127.35       1867833.19 4234828.50             14.93              1.45       42.94
+   WH-003  21205  10532364.60 9787696.15       1857403.47 4189871.72             14.91              1.57       42.81
+   WH-017  21136  10437108.99 9771487.42       1781837.57 4222619.06             14.69              1.42       43.21
+   WH-004  21260  10415058.51 9721517.89       1808973.49 4193923.39             14.80              1.31       43.14
+
+[order_status] top rows:
+order_status  items  gross_sales    net_sales  discount_amount      profit  avg_discount_pct  loss_items_share  margin_pct
+   Completed 327028 164448371.79 149844664.57      31768478.34 62503689.54             16.72              1.55       41.71
+    Returned  27209  12210312.94  13580006.01        177638.49  7061618.78              1.18              0.11       52.00
+   Cancelled  24109  10536180.47  11707926.66        165609.18  6089911.99              1.17              0.11       52.02
+     Pending  19223   9588817.84   8746967.00       1839335.51  3651274.23             16.61              1.50       41.74
+
+======================================================================
+6. CORRELATION & STATISTICAL TESTS
+======================================================================
+Spearman correlation with profit_margin_pct:
+quantity              -0.112
+unit_price            -0.179
+discount_percentage   -0.514
+gross_sales_usd       -0.191
+discount_amount_usd   -0.439
+tax_amount_usd        -0.050
+shipping_cost_usd     -0.120
+net_sales_usd         -0.120
+product_cost_usd      -0.288
+profit_usd             0.168
+profit_margin_pct      1.000
+
+Spearman discount% vs margin%: rho=-0.5109, p-value=0
+Kruskal-Wallis (margin differs across discount tiers): H=26049.53, p-value=0
+Interpretation: p < 0.05 => margin distribution differs significantly across tiers.
+
+======================================================================
+7. FEATURE PREPARATION FOR DATA MINING
+======================================================================
+Saved features_item_level.csv: (397569, 26)
+Target balance (is_loss_making):
+is_loss_making
+0    0.9864
+1    0.0136
+Saved features_customer_level.csv: (24911, 17)
+Saved features_product_level.csv: (1175, 8)

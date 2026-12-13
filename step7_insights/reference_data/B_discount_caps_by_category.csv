@@ -1,0 +1,16 @@
+product_category,recommended_max_discount_pct,items_above_cap_pct,margin_pct_above_cap,profit_usd_above_cap,loss_items_above_cap
+Electronics,20,24.6,17.25,1727366.0,1023
+Automotive,30,11.92,14.39,293434.0,886
+Jewelry,30,12.2,16.77,555327.0,601
+Home Appliances,30,12.59,17.4,576053.0,599
+Sports & Outdoors,35,9.01,18.91,260493.0,535
+Health & Wellness,40,6.42,15.94,87409.0,350
+Fashion,40,6.32,20.92,93054.0,222
+Baby & Kids,40,6.49,20.54,123307.0,256
+Home & Kitchen,40,6.53,17.33,113531.0,255
+Office Supplies,45,4.06,19.1,59836.0,162
+Beauty & Personal Care,45,4.18,23.21,39167.0,128
+Books & Media,45,3.98,23.73,23285.0,69
+Toys & Games,45,4.21,19.73,39760.0,111
+Pet Supplies,45,4.25,19.1,44495.0,161
+Grocery,50,1.84,19.71,8893.0,60
